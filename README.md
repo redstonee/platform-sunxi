@@ -2,6 +2,14 @@
 
 The platform provides board definitions, toolchain selection, build targets, and FEL upload targets. It uses the separate `framework-arduino-sunxi` package for the Arduino core, variants, HAL, and FEL helpers.
 
+## Supported chips
+
+| SoC | PlatformIO board ID | Arduino variant | Sketch CPU | Board boot configuration |
+| --- | --- | --- | --- | --- |
+| Allwinner R328-S3 | [`r328s3`](boards/r328s3.json) | [`r328s3`](https://github.com/redstonee/Arduino-sunxi/tree/HEAD/variants/r328s3) | Cortex-A7, CPU0 | 128 MiB DDR, 8 MiB SPI NOR by default |
+
+## Getting started
+
 PlatformIO installs the Arduino framework from Git automatically when you select `framework = arduino`.
 
 ```ini
@@ -14,7 +22,9 @@ upload_protocol = fel-dram
 
 The FEL upload targets use the R328 boot0 image bundled with the framework. Set `custom_boot0` to use another copy of that image. The framework repository includes the documentation and examples. [Arduino-sunxi](https://github.com/redstonee/Arduino-sunxi)
 
-To set the SPI NOR capacity, add these settings to your environment:
+## SPI NOR capacity
+
+Add the NOR upload protocol and flash size to your PlatformIO environment.
 
 ```ini
 upload_protocol = fel-nor
