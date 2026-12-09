@@ -27,7 +27,7 @@
     "framework-arduino-sunxi": {
       "type": "framework",
       "optional": true,
-      "version": "~0.1.0"
+      "version": "https://github.com/redstonee/Arduino-sunxi.git"
     },
     "toolchain-gccarmnoneeabi": {
       "type": "toolchain",

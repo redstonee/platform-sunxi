@@ -11,6 +11,7 @@
   },
   "frameworks": ["arduino"],
   "upload": {
+    "flash_size": "8MB",
     "maximum_ram_size": 67097088,
     "maximum_size": 67097088,
     "protocol": "fel-dram",

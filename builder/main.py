@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+from importlib import import_module
 from pathlib import Path
 
 from SCons.Script import COMMAND_LINE_TARGETS, Default, DefaultEnvironment
@@ -16,11 +17,17 @@ board = env.BoardConfig()
 hal = framework / "system" / board.get("build.mcu")
 output = Path(env.subst("$BUILD_DIR")).resolve()
 protocol = env.subst("$UPLOAD_PROTOCOL")
+nor_size = board.get("upload.flash_size", "8MB")
 
 if protocol == "fel-nor":
+    sys.path.append(str(hal / "tools"))
+    try:
+        capacity = import_module("r328_nor").parse_flash_size(nor_size)
+    except ValueError as error:
+        sys.exit(f"board_upload.flash_size: {error}")
     profile = json.loads((hal / "prebuilt" / "r328" / "spinor.json").read_text())
     # TOC begins after boot0 and has a 512-byte header before the application.
-    board.update("upload.maximum_size", profile["capacity"] - profile["package_offset"] - 512)
+    board.update("upload.maximum_size", capacity - profile["package_offset"] - 512)
 
 toolchain = platform.get_package_dir("toolchain-gccarmnoneeabi")
 env.PrependENVPath("PATH", os.path.join(toolchain, "bin"))
@@ -134,6 +141,8 @@ def fel_action(medium, operation, dry_run=False):
             "--binary",
             binary.get_abspath(),
         ]
+        if medium == "nor":
+            command += ["--flash-size", str(nor_size)]
         boot0 = env.GetProjectOption("custom_boot0", "")
         if boot0:
             command += ["--boot0", env.subst(boot0)]
@@ -168,9 +177,11 @@ env.AddPlatformTarget(
     "dram-image", binary, fel_action("dram", "package"), title="Build DRAM FEL bundle"
 )
 env.AddPlatformTarget(
-    "nor-image", binary, fel_action("nor", "package"), title="Build W25Q64 boot image"
+    "nor-image", binary, fel_action("nor", "package"), title="Build SPI NOR boot image"
 )
-env.AddPlatformTarget("nor-probe", [], fel_action("nor", "probe"), title="Probe W25Q64 through FEL")
 env.AddPlatformTarget(
-    "nor-verify", binary, fel_action("nor", "verify"), title="Verify W25Q64 through FEL"
+    "nor-probe", [], fel_action("nor", "probe"), title="Probe SPI NOR through FEL"
+)
+env.AddPlatformTarget(
+    "nor-verify", binary, fel_action("nor", "verify"), title="Verify SPI NOR through FEL"
 )
