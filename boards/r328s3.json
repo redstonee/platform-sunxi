@@ -1,0 +1,22 @@
+{
+  "name": "Allwinner R328-S3 (128 MiB DDR, W25Q64 NOR)",
+  "vendor": "Allwinner",
+  "url": "https://www.allwinnertech.com/",
+  "build": {
+    "core": "arduino",
+    "cpu": "cortex-a7",
+    "extra_flags": "-DSUNXI_R328S3 -DARDUINO_R328_S3 -DARDUINO_ARCH_R328 -DR328_BOOT_FEL=1",
+    "mcu": "r328",
+    "variant": "r328s3"
+  },
+  "frameworks": ["arduino"],
+  "upload": {
+    "maximum_ram_size": 67097088,
+    "maximum_size": 67097088,
+    "protocol": "fel-dram",
+    "protocols": ["fel-dram", "fel-nor", "custom"]
+  },
+  "monitor": {
+    "speed": 115200
+  }
+}

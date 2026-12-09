@@ -1,0 +1,38 @@
+{
+  "name": "sunxi",
+  "title": "Allwinner SoCs",
+  "description": "PlatformIO development platform for Allwinner SoCs",
+  "version": "0.1.0",
+  "engines": {
+    "platformio": "^6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/redstonee/platform-sunxi.git"
+  },
+  "authors": [
+    {
+      "name": "RedStone233",
+      "email": "dc_redstone@outlook.com"
+    }
+  ],
+  "frameworks": {
+    "arduino": {
+      "title": "Arduino",
+      "package": "framework-arduino-sunxi",
+      "script": "builder/frameworks/arduino.py"
+    }
+  },
+  "packages": {
+    "framework-arduino-sunxi": {
+      "type": "framework",
+      "optional": true,
+      "version": "~0.1.0"
+    },
+    "toolchain-gccarmnoneeabi": {
+      "type": "toolchain",
+      "owner": "platformio",
+      "version": "~1.120301.0"
+    }
+  }
+}
